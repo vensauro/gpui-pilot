@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["gpui-pilot", "mcp", "examples/kit", "examples/plain"]
+# The examples pull in all of GPUI's platform code; plain `cargo test` needs none of it.
+default-members = ["gpui-pilot", "mcp"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false

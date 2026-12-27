@@ -1,0 +1,20 @@
+[package]
+name = "plain-example"
+description = "A tiny app on GPUI alone, with gpui-pilot in it"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+pilot = ["gpui-pilot/server"]
+
+[dependencies]
+gpui = "0.3.0"
+gpui-pilot = { path = "../../gpui-pilot" }
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+gpui_platform = "0.3.0"
+
+# Without these the app runs on Linux but never opens a window.
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { version = "0.3.0", features = ["wayland", "x11"] }

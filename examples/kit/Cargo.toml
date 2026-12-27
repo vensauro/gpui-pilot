@@ -1,0 +1,14 @@
+[package]
+name = "kit-example"
+description = "A small gpui-kit app with gpui-pilot in it"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+pilot = ["gpui-pilot/server"]
+
+[dependencies]
+gpui-kit = "1.1"
+gpui-pilot = { path = "../../gpui-pilot" }
+serde_json = "1"

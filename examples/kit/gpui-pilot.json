@@ -1,0 +1,5 @@
+{
+  "package": "kit-example",
+  "target_dir": "../../target/pilot",
+  "args": ["--data", "test-data"]
+}

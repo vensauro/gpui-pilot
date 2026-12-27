@@ -1,0 +1,37 @@
+[package]
+name = "gpui-pilot"
+description = "Lets agents and scripts drive a running GPUI app from inside it: read, click, type, drag, wait, screenshot"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# The control port. Without it `tag` does nothing and only GPUI is needed.
+# `test-support` is where GPUI keeps `render_to_image`, for screenshots.
+server = [
+    "gpui/test-support",
+    "dep:gpui_platform",
+    "dep:async-channel",
+    "dep:serde_json",
+    "dep:image",
+    "dep:raw-window-handle",
+    "dep:windows",
+]
+# `server` refuses to compile without debug assertions unless this is on too.
+allow-release = []
+
+[dependencies]
+gpui = { version = "0.3.0", default-features = false }
+gpui_platform = { version = "0.3.0", default-features = false, features = ["test-support"], optional = true }
+async-channel = { version = "2.5", optional = true }
+serde_json = { version = "1", optional = true }
+image = { version = "0.25", default-features = false, features = ["png"], optional = true }
+
+# The same versions GPUI uses, so they cost nothing extra to build.
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = { version = "0.6", optional = true }
+windows = { version = "0.62", optional = true, features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+] }
